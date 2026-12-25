@@ -10,9 +10,10 @@ permissions:
 
 jobs:
   ci:
-    uses: IsabelaaTeixeira/atalaia/.github/workflows/service.yml@75739127248e31119e60792dc2c9270a875ce78e # main
+    uses: IsabelaaTeixeira/atalaia/.github/workflows/service.yml@226f1ff6ba3c8ec01291e98c8680557a38fc7a00 # main
     with:
       language: python
     permissions:
       contents: read
       packages: write
+      id-token: write # lets the pipeline sign without a stored key

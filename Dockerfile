@@ -10,6 +10,8 @@ COPY src src
 RUN uv sync --locked --no-dev --no-editable --no-cache
 
 FROM python:3.13.18-slim
+# The service never installs packages, and pip carries its own copies of vulnerable libraries.
+RUN python -m pip uninstall --yes --quiet --root-user-action=ignore pip
 COPY --from=build /app/.venv /app/.venv
 ARG VERSION=dev
 ENV VERSION=${VERSION} PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
