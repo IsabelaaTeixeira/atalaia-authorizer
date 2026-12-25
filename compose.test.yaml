@@ -1,0 +1,7 @@
+# Dependencies for the tests. Nothing is kept between runs.
+name: authorizer-test
+services:
+  sqs:
+    image: softwaremill/elasticmq-native:1.7.1
+    ports: ["127.0.0.1:59325:9324"]
+    mem_limit: 128m
