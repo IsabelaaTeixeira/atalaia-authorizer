@@ -13,6 +13,9 @@ from authorizer.rules import Decision, InvalidMessage, Rules, parse
 
 logger = logging.getLogger(__name__)
 
+# The default limits suit milliseconds. In seconds, almost everything would fall in the first one.
+QUEUE_TIME_BUCKETS = (0.1, 0.25, 0.5, 1, 2.5, 5, 10, 30, 60, 300, 900)
+
 
 class Queue(Protocol):
     def receive(self) -> Sequence[Message]: ...
@@ -34,7 +37,10 @@ class Worker:
             "authorizer.messages", description="Messages processed, by outcome"
         )
         self._queue_time = meter.create_histogram(
-            "authorizer.queue.time", unit="s", description="Time a message waited before its first attempt"
+            "authorizer.queue.time",
+            unit="s",
+            description="Time a message waited before its first attempt",
+            explicit_bucket_boundaries_advisory=QUEUE_TIME_BUCKETS,
         )
 
     def run_once(self) -> None:
